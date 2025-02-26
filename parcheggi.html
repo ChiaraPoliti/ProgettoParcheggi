@@ -1,64 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
     <head>
         <title> PARCHEGGI DI BRESCIA </title>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/> <!--Ho inserito il css per usare leaflet -->
+        <link rel="stylesheet" href="pagina_introduttiva.css"/><!-- qui ho aggiunto il css con le mie caratteristiche-->
     </head>
 
     <body>
-        <div class="container text-center mt-3">
-            <div class = "row text-center">
-                <input type="text" id="InputText" class="form-control" value = "Ciao">
-            </div>
+        <div id = "header"> Parcheggi a Brescia </div>
 
-            <div class ="row text-center">
-                <p> </p>
-            </div> 
-            
-            <div class = "row mt-3">
-                <div class="col">
-                    <button type="button" class="btn btn-secondary" data-action = "reverse" id="btnReverse" >REVERSE</button>
-                </div>
-
-                <div class="col">
-                    <button type="button" class ="btn btn-secondary" data-action="upper" id="btnUpper">UPPER</button>
-                </div>
-
-                <div class="col">
-                    <button type="button" class="btn btn-secondary" data-action="lower" id="btnLower">LOWER</button>
-                </div>
-
-                <div class="col">
-                    <button type="button" class="btn btn-secondary" data-action="length" id="btnLength">LENGTH</button>
-                </div>
-            </div>
-
-            <div class ="row text-center">
-                <p> </p>
-            </div>
-
-            <div class = "row mt-3">
-                <input type="text" id="OutputText" class="form-control" placeholder="Output">
-            </div>
-
-            <!--<div class = "row text-danger py-2" >
-                <div class ="col-8 bg-primary-subtle">
-                    Column1
-                </div>
-
-                <div class ="col-4 bg-secondary-subtle">
-                    Column2
-                </div>
-            </div>
-            <div class = "mx-2 my-5 p-5 bg-primary text-white rounded">
-                <h1 bg-primary> nota bene </h1>
-                <p bg-secondary> è importante ricordare che ...</p>
-            </div> -->
-
-
+        <div id ="controls">
+            <input type ="text" id = "search" placeholder ="Cerca parcheggio">
+            <select id = "filter">
+                <option value = "">Tutti</option>
+                <option value = "gratis">Gratuiti</option>
+                <option value = "Elettrico"> Ricarica Elettrica</option>
+            </select>
+            <button onclick="filterParking()">Filtra</button>
         </div>
-        <script src = "codicetesto.js"> </script>
+
+        <div id ="map"> </div> <!-- quiesto è il collegamento che mi serve per avere la mappa
+        però dato che devo scriverla in JS ho solo messo il riferimento, il codice della creazione sarà messo in un altro file-->
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script> <!-- questo è il js di riferimento di leaflet-->
+        <script src = "parcheggi_javascript.js"> </script> <!-- questo è il file js che scriverò io dove ci sarà anche la definizione della map-->
     </body>
 </html>

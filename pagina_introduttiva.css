@@ -1,1 +1,30 @@
-/* questo file i serve per definire lo stile della pagina
+/*Questo è il mio foglio di stile, creato per la pagina iniziale dell'applicazione*/
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+#map {
+    height: 80vh;
+    width: 100%;
+}
+
+#header {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-size: 20px;
+}
+
+#controls {
+    padding: 10px;
+    text-align: center;
+}
+
+input, select {
+    padding: 5px;
+    margin: 5px;
+}

@@ -22,9 +22,17 @@ Elenchi numerati sono fatti con:
 
 ## Sottotitolo
 Ora parliamo di altro, cioè di git:
-[Logo di git](./git.png) {width=100px)
+[Logo di git](./git.png | width=100)
 
 Se lancio il comando sbagliato ottengo:
     questo è un codice inventato
     vwoihng
     cswkpbnig
+
+Ci sono anche tabelle e task list che si possono creare.
+TL:
+- [X] fatto
+- [ ] non fatto
+- [ ] nemmeno questo
+
+:panda_face:

@@ -21,7 +21,8 @@ Elenchi numerati sono fatti con:
 2. tre
 
 ## Sottotitolo
-Ora parliamo di altro
+Ora parliamo di altro, cioè di git:
+[Logo di git](./git.png)
 
 Se lancio il comando sbagliato ottengo:
     questo è un codice inventato

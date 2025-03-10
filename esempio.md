@@ -22,7 +22,7 @@ Elenchi numerati sono fatti con:
 
 ## Sottotitolo
 Ora parliamo di altro, cioè di git:
-[Logo di git](/doc/git.png)
+[Logo di git](doc/git.png)
 
 Se lancio il comando sbagliato ottengo:
     questo è un codice inventato

@@ -1,0 +1,16 @@
+meta {
+  name: elenco parcheggi gratis
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://mywebapp.ingeg.it/api.php/records/parcheggi?filter=pagamento_minimo,eq,0.00&filter=pagamento_massimo,lt,0.70
+  body: none
+  auth: inherit
+}
+
+params:query {
+  filter: pagamento_minimo,eq,0.00
+  filter: pagamento_massimo,lt,0.70
+}

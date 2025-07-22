@@ -9,25 +9,69 @@
     </head>
 
     <body>
-        <header>
-            <h1> MoveEasy </h1>
-            <p>Trova parcheggio a Brescia! </p>
-        </header>
-
-        <!-- <nav>
-            <ul>
-                <li><a href="#" data-search-type="indirizzo" class="active">Cerca per Indirizzo</a></li>
-                <li><a href="#" data-search-type="zona">Cerca per Zona</a></li>
-                <li><a href="#" data-search-type="parcheggio-specifico">Cerca Parcheggio Specifico</a></li>
-            </ul>
-        </nav> -->
-
-        <div id="parcheggi">
-
+        <!-- Pagina iniziale -->
+         <div id="intro-page">
+            <h1 class="font-extrabold"> MoveEasy </h1>
+            <p>La tua guida intelligente ai parcheggi di Brescia!</p>
+            <button id="start-app-button">Inizia</button>
         </div>
 
-        <div id="map">
-            <p>Mappa di Brescia</p>
+        <div id="main-app-page" class="p-4 md:p-8">
+            <div class="max-w-6xl mx-auto">
+                <header class = "text-center mb-8">
+                    <h1 class="text-4xl font-extrabold mb-2">MoveEasy</h1>
+                    <p class="text-lg text-gray-600">Trova parcheggio a Brescia>/p>
+                </header>
+            
+                <section class=""mb-8 p-6 bg-white rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Mappa dei parcheggi</h2>
+                    <div id="map" class=""rounded-lg"></div>
+                </section>
+
+                <section class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Elenco Parcheggi</h2>
+                    <form id="search-form">
+                        <input type="text" id="search-input" placeholder="Cerca parcheggio..." class="w-full p-3 border border-gray-300 rounded-lg mb-4">
+                        <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">Cerca</button>
+                    </form>
+                    <div id"parcheggi" class ="grid grid-cols-1 md_grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+                </section>
+
+                <section class ="mb-8 p-6 bg-white rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Pianifica la tua sosta</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                       <div>
+                        <label for ="selected-parking" class="block text-gray-700 mb-2">Seleziona Parcheggio:</label>
+                        <select id="selected-parking" class="shadow appearance-none border rounder w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline rounded-md">
+                            <option value="">-- Seleziona Parcheggio --</option>
+                        </select>
+                       </div>
+
+                       <div>
+                        <label for="start-time" class="block text-gray-700 text-sm font-bold mb-2">Orario di Inizio Sosta:</label>
+                        <input type="datetime-local" id="start-time" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline rounded-md">
+                       </div>
+
+                       <div>
+                        <label for="end-time" class="block text-gray-700 text-sm font-bold mb-2">Orario di Fine Sosta:</label>
+                        <input type="datetime-local" id="end-time" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline rounded-md">
+                       </div>
+
+                       <div class=""md:col-span-2 flex ustify-center mt-4">
+                        <button id="calculate-cost" class="button-primary">Calcola Costo</button>
+                       </div>               
+                    </div>
+
+                    <div id=""cost-result" class="mt-6 text-center text-xl font-semibold text-gray-800">
+                    </div>
+
+                    <div id="navigation-link-container" class="mt-6 text-center">
+                       <!-- link navigazione-->
+                    </div>
+                </section>
+            </div>
         </div>
     
         <!-- <div id="search-container">

@@ -4,75 +4,88 @@
         <title> MoveEasy</title>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/> <!--Ho inserito il css per usare leaflet -->
         <link rel="stylesheet" href="pagina_introduttiva.css"/><!-- qui ho aggiunto il css con le mie caratteristiche-->
     </head>
 
-    <body>
+    <body class ="bg-light">
         <!-- Pagina iniziale -->
-         <div id="intro-page">
-            <h1 class="font-extrabold"> MoveEasy </h1>
-            <p>La tua guida intelligente ai parcheggi di Brescia!</p>
-            <button id="start-app-button">Inizia</button>
+         <div id="intro-page" class ="d-flex flex-column align-items-center justify-content-center min-vh-100 text-white p-4 text-center position-relative overflow-hidden">
+            <h1 class="display-1 fw.bold mb-4"> MoveEasy </h1>
+            <p class ="fs-3 mb-5">La tua guida intelligente ai parcheggi di Brescia!</p>
+            <button id="start-app-button" class = "btn btn-primary py-3 px-5 rounded-3 fs-5 fw-bold">Inizia</button>
         </div>
 
-        <div id="main-app-page" class="p-4 md:p-8">
-            <div class="max-w-6xl mx-auto">
-                <header class = "text-center mb-8">
-                    <h1 class="text-4xl font-extrabold mb-2">MoveEasy</h1>
-                    <p class="text-lg text-gray-600">Trova parcheggio a Brescia>/p>
+        <div id="main-app-page" class="container py-4 py-md-5">
+            <div class="mx-auto">
+                <header class = "text-center mb-5 bg-primary text-white p-3 fs-4">
+                    <h1 class="display-4 fw-bold mb-2">MoveEasy</h1>
+                    <p class="fs-5 text-light">Trova parcheggio a Brescia>/p>
                 </header>
             
-                <section class=""mb-8 p-6 bg-white rounded-xl shadow-lg">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Mappa dei parcheggi</h2>
-                    <div id="map" class=""rounded-lg"></div>
+                <section class="mb-5 p-4 bg-white rounded-3 shadow-md">
+                    <h2 class="h4 fw-bold text-dark mb-4">Mappa dei parcheggi</h2>
+                    <div id="map" class="rounded-3 shadow"></div>
                 </section>
 
-                <section class="mb-8 p-6 bg-white rounded-xl shadow-lg">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Elenco Parcheggi</h2>
-                    <form id="search-form">
-                        <input type="text" id="search-input" placeholder="Cerca parcheggio..." class="w-full p-3 border border-gray-300 rounded-lg mb-4">
-                        <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700">Cerca</button>
+                <section class="mb-5 p-4 bg-white rounded-3 shadow-md">
+                    <h2 class="h4 fw-bold text-dark mb-4">Elenco Parcheggi</h2>
+                    <form id="search-form" class="mb-4">
+                        <input type="text" id="search-input" placeholder="Cerca parcheggio..." class="form-control mb-3">
+                        <button type="submit" class="btn btn-primary w-100">Cerca</button>
                     </form>
-                    <div id"parcheggi" class ="grid grid-cols-1 md_grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div id="parcheggi" class ="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                     </div>
                 </section>
 
-                <section class ="mb-8 p-6 bg-white rounded-xl shadow-lg">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Pianifica la tua sosta</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                       <div>
-                        <label for ="selected-parking" class="block text-gray-700 mb-2">Seleziona Parcheggio:</label>
-                        <select id="selected-parking" class="shadow appearance-none border rounder w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline rounded-md">
+                <section class ="mb-5 p-4 bg-white rounded-3 shadow-md">
+                    <h2 class="h4 fw-bold text-dark mb-4">Pianifica la tua sosta</h2>
+                    <div class="row row-cols-1 row-cols-md-2 g-4">
+                       <div class="col">
+                        <label for ="selected-parking" class="form-label text-dark fw-bold mb-2">Seleziona Parcheggio:</label>
+                        <select id="selected-parking" class="form-select shadow-sm rounded-3">
                             <option value="">-- Seleziona Parcheggio --</option>
                         </select>
-                       </div>
-
-                       <div>
-                        <label for="start-time" class="block text-gray-700 text-sm font-bold mb-2">Orario di Inizio Sosta:</label>
-                        <input type="datetime-local" id="start-time" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline rounded-md">
-                       </div>
-
-                       <div>
-                        <label for="end-time" class="block text-gray-700 text-sm font-bold mb-2">Orario di Fine Sosta:</label>
-                        <input type="datetime-local" id="end-time" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline rounded-md">
-                       </div>
-
-                       <div class=""md:col-span-2 flex ustify-center mt-4">
-                        <button id="calculate-cost" class="button-primary">Calcola Costo</button>
-                       </div>               
                     </div>
 
-                    <div id=""cost-result" class="mt-6 text-center text-xl font-semibold text-gray-800">
+                    <div class="col">
+                        <label for="start-time" class="form-label text-dark fw-bold mb-2">Orario di Inizio Sosta:</label>
+                        <input type="datetime-local" id="start-time" class="form-control shadow-sm rounded-3">
                     </div>
 
-                    <div id="navigation-link-container" class="mt-6 text-center">
-                       <!-- link navigazione-->
+                    <div class="col">
+                        <label for="end-time" class="form-label text-dark fw-bold mb-2">Orario di Fine Sosta:</label>
+                        <input type="datetime-local" id="end-time" class="form-control shadow-sm rounded-3">
                     </div>
-                </section>
-            </div>
+
+                    <div class="col-12 col-md-auto d-flex justify-content-center mt-4">
+                        <button id="calculate-cost" class="btn btn-primary me-2">Calcola Costo</button>
+                        <button id="book-parking-button" class="btn btn-success d-none">Prenota Parcheggio</button>
+                    </div>               
+                </div>
+
+                <div id="cost-result" class="mt-4 text-center fs-5 fw-semibold text-dark">
+                </div>
+
+                <div id="navigation-link-container" class="mt-4 text-center">
+                    <!-- link navigazione-->
+                </div>
+                
+                <div id="booking-message" class="mt-4 text-center fs-5 fw-semibold">
+                    <!-- Messaggi di prenotazione -->
+                </div>
+            </section>
+
+            <section class="mb-5 p-4 bg-white rounded-3 shadow">
+                <h2 class="h4 fw-bold text-dark mb-4">Dati per Previsioni</h2>
+                <div id="parking-history-container">
+                    <p class="text-secondary">I dati storici dei parcheggi (soste precedenti) vengono caricati in background per future analisi e previsioni.</p>
+                </div>
+            </section>
+
         </div>
+    </div>
     
         <!-- <div id="search-container">
             <h2>Ricerca Parcheggio</h2>

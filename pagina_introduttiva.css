@@ -3,121 +3,124 @@
 /*stile generale della pagina*/
 body {
     font-family: 'Inter', Arial, sans-serif;
-    margin: 0;
+    /*margin: 0;
     padding: 0;
-    background-color: #f0f4f8;
+    background-color: #f0f4f8;*/
     overflow-x: hidden;
 }
 
 /*stile mappa*/
 #map {
     height: 500px; /* Altezza della mappa */
-    width: 100%; /* Larghezza della mappa */
-    border-radius: o.75rem; /* Bordo arrotondato della mappa */
+    /*width: 100%; /* Larghezza della mappa 
+    border-radius: o.75rem; /* Bordo arrotondato della mappa 
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombra per la mappa */
 }
 
 /* Stili per gli elementi dei parcheggi nell'elenco */
     .parking-item {
-        background-color: #ffffff;
+       /* background-color: #ffffff;
         border-radius: 0.75rem;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);*/
         transition: transform 0.2s ease-in-out;
     }
     .parking-item:hover {
         transform: translateY(-3px); /* Effetto al passaggio del mouse */
     }
 
-/* Classi di colore per la disponibilità dei parcheggi */
+/* Classi di colore per la disponibilità dei parcheggi 
     .available {
-        color: #10B981; /* Verde disponibile */
+        color: #10B981; /* Verde disponibile 
         font-weight: bold;
     }
     .full {
-        color: #EF4444; /* Rosso pieno */
+        color: #EF4444; /* Rosso pieno 
         font-weight: bold;
     }
     .almost-full {
-        color: #F59E0B; /* Arancio per quasi pieno */
+        color: #F59E0B; /* Arancio per quasi pieno 
         font-weight: bold;
-    }
+    }*/
 
-/* Stili per i pulsanti primari */
-    .button-primary {
-        background-color: #3B82F6; /* Blu primario */
+/* Stili per i pulsanti primari 
+    .btn-primary {
+        background-color: #3B82F6; /* Blu primario 
         color: white;
         padding: 0.75rem 1.5rem;
         border-radius: 0.5rem;
         font-weight: bold;
         transition: background-color 0.2s ease-in-out;
+        border: none; 
     }
-    .button-primary:hover {
-        background-color: #2563EB; /* Blu più scuro al passaggio del mouse */
-    }
+    .btn-primary:hover {
+        background-color: #2563EB; /* Blu più scuro al passaggio del mouse 
+    }*/
 
 #intro-page {
-    display: flex; /* Layout flessibile per la pagina introduttiva */
-    flex-direction: column; /* Colonne per gli elementi */
-    justify-content: center; /* Centra gli elementi verticalmente */
-    align-items: center; /* Centra gli elementi orizzontalmente */
-    height: 100vh; /* Altezza della pagina */
+    /*display: flex; /* Layout flessibile per la pagina introduttiva 
+    flex-direction: column; /* Colonne per gli elementi 
+    justify-content: center; /* Centra gli elementi verticalmente 
+    align-items: center; /* Centra gli elementi orizzontalmente 
+    min-height: 100vh; /* Altezza della pagina */
     background-image: url('brescia.jpg'); /* Immagine di sfondo */
     background-size: cover; /* Copre l'intera area */
     background-position: center; /* Centra l'immagine di sfondo */
-    color: whitesmoke; /* Colore del testo */
+    /*color: whitesmoke; /* Colore del testo 
     padding: 20px; 
-    text-align: center;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7) /* Ombra del testo */
+    text-align: center;*/
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Ombra del testo */
+   /* position: relative; /* Posizione relativa per il posizionamento assoluto degli elementi interni */
+    /*overflow: hidden;*/
 }
 
 #intro-page::before {
-    display: flex; /* Layout flessibile per la pagina introduttiva */
-    flex-direction: column; /* Colonne per gli elementi */
-    justify-content: center; /* Centra gli elementi verticalmente */
-    align-items: center; /* Centra gli elementi orizzontalmente */
-    height: 100vh; /* Altezza della pagina */
-    background-image: url('brescia.jpg'); /* Immagine di sfondo */
-    background-size: cover; /* Copre l'intera area */
-    background-position: center; /* Centra l'immagine di sfondo */
-    color: whitesmoke; /* Colore del testo */
-    padding: 20px; 
-    /*filter: blur(50px); /* Sfocatura dell'immagine di sfondo */
-    opacity: 0.9; /* Opacità dell'immagine di sfondo */
-    text-align: center;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7) /* Ombra del testo */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit; 
+    background-size: cover;
+    background-position: center;
+    filter: blur(30px); 
+    opacity: 0.7; 
+    background-color: rgba(0,0,0,0.3);
+    z-index: -1;
 }
-
+/*
 #intro.page h1 {
-    font-size: 4rem; /* Dimensione del titolo */
-    margin-bottom: 1rem; /* Spazio sotto il titolo */
+    font-size: 4rem; /* Dimensione del titolo 
+    margin-bottom: 1rem; /* Spazio sotto il titolo 
 }
 
 #intro-page p {
-    font-size: 1.5rem; /* Dimensione del paragrafo */
-    margin-bottom: 2rem; /* Spazio sotto il paragrafo */
+    font-size: 1.5rem; /* Dimensione del paragrafo 
+    margin-bottom: 2rem; /* Spazio sotto il paragrafo 
 }   
 
 #start-app-button {
-    background-color: #3B82F6; /* Colore del pulsante */
-    color: white; /* Colore del testo del pulsante */
-    padding: 0.75rem 1.5rem; /* Padding del pulsante */
-    border-radius: 0.75rem; /* Bordo arrotondato del pulsante */
-    font-size: 1.25rem; /* Dimensione del testo del pulsante */
-    font-weight: bold; /* Grassetto per il testo del pulsante */
-    transition: background-color 0.2s ease-in-out; /* Transizione per il colore di sfondo */
-    cursor: pointer; /* Puntatore del mouse */
+    background-color: #3B82F6; /* Colore del pulsante
+    color: white; /* Colore del testo del pulsante 
+    padding: 0.75rem 1.5rem; /* Padding del pulsante 
+    border-radius: 0.75rem; /* Bordo arrotondato del pulsante 
+    font-size: 1.25rem; /* Dimensione del testo del pulsante 
+    font-weight: bold; /* Grassetto per il testo del pulsante 
+    transition: background-color 0.2s ease-in-out; /* Transizione per il colore di sfondo 
+    cursor: pointer; /* Puntatore del mouse 
+    border: none;
 }
 
 #start-app-button:hover {
-    background-color: #2563EB; /* Colore del pulsante al passaggio del mouse */
+    background-color: #2563EB; /* Colore del pulsante al passaggio del mouse 
 }
 
 #main-app-page {
-    display: none; /* Inizialmente nascosto, visibile dopo l'avvio dell'app */
+    display: none; /* Inizialmente nascosto, visibile dopo l'avvio dell'app 
 }
 
 #main-app-page header {
-    background: #007bff; /* Blu */
+    background: #007bff; /* Blu 
     color: white;
     padding: 10px;
     text-align: center; 
@@ -132,4 +135,4 @@ body {
 #input, select {
     padding: 5px;
     margin: 5px;
-}
+}*/

@@ -1,6 +1,6 @@
 // main.js
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("MoveEasy main.js Versione: 2025-07-30_v5");
+    console.log("MoveEasy main.js Versione: 2025-07-30_v7");
     console.log("DOM completamente caricato e analizzato.");
     //inizializzo le costanti e le variabili globali
     const introPage = document.getElementById('intro-page');
@@ -55,8 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         const messageBox = document.createElement('div');
-        messageBox.classList.add = `alert alert -${type} mt-3 text-center`;
-        message.setAttribute('role', 'alert');
+        messageBox.classList.add(`alert alert -${type} mt-3 text-center`);
+        messageBox.setAttribute('role', 'alert');
         messageBox.textContent = message;
 
         bookingMessageDiv.innerHTML = ''; // Pulisce il messaggio precedente
@@ -253,7 +253,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.log(`Processing availability record for: '${r.nome_parcheggio}'`);
                 console.log(`Looking up in parcheggiMap for: '${r.nome_parcheggio}'`);
                 console.log(`Found parkingDetails for '${r.nome_parcheggio}':`, parkingDetails ? parkingDetails.nome_parcheggio : "Not found");
-                console.log('DEBUG: raw parkingdetails from parcheggiMap:', parkingDetails);
+                //console.log('DEBUG: raw parkingdetails from parcheggiMap:', parkingDetails);
+                console.log("DEBUG: Raw parkingDetails from parcheggiMap:", {
+                    nome_parcheggio: parkingDetails?.nome_parcheggio,
+                    pagamento_minimo_raw: parkingDetails?.pagamento_minimo,
+                    pagamento_massimo_raw: parkingDetails?.pagamento_massimo,
+                    type_pagamento_minimo_raw: typeof parkingDetails?.pagamento_minimo,
+                    type_pagamento_massimo_raw: typeof parkingDetails?.pagamento_massimo
+                });
+
 
                 //Valori default 
                 const defaultDetails = {
@@ -270,9 +278,41 @@ document.addEventListener('DOMContentLoaded', () => {
                     capacita: r.capacita
                 };
                 
+                const newParkingObject = {};
+                newParkingObject.id = r.id;
+                newParkingObject.nome_parcheggio = r.nome_parcheggio;
+                newParkingObject.capacita = parseIntOrZero(parkingDetails?.capacita ?? r.capacita); // Ensure capacity is parsed
+                newParkingObject.disponibilita = Math.max(0, newParkingObject.capacita - (dataSoste.records || []).filter(sosta => {
+                    return sosta.nome_parcheggio === r.nome_parcheggio && new Date(sosta.ora_inizio) <= now && new Date(sosta.ora_fine) > now;
+                }).length); // Recalculate availability based on newParkingObject.capacita
+
+                newParkingObject.coords = [
+                    parseNumeric(parkingDetails?.latitudine ?? defaultDetails.latitudine),
+                    parseNumeric(parkingDetails?.longitudine ?? defaultDetails.longitudine)
+                ];
+                newParkingObject.orario_apertura = parkingDetails?.orario_apertura ?? defaultDetails.orario_apertura;
+                newParkingObject.orario_chiusura = parkingDetails?.orario_chiusura ?? defaultDetails.orario_chiusura;
+                newParkingObject.orario_inizio_pagamento = parkingDetails?.orario_inizio_pagamento ?? defaultDetails.orario_inizio_pagamento;
+                newParkingObject.orario_fine_pagamento = parkingDetails?.orario_fine_pagamento ?? defaultDetails.orario_fine_pagamento;
+                newParkingObject.posti_elettrici = parseIntOrZero(parkingDetails?.posti_elettrici ?? defaultDetails.posti_elettrici);
+                newParkingObject.costo_orario_massimo = parseNumeric(parkingDetails?.costo_orario_massimo ?? defaultDetails.costo_orario_massimo);
+                newParkingObject.pagamento_minimo = parseNumeric(parkingDetails?.pagamento_minimo ?? defaultDetails.pagamento_minimo);
+                newParkingObject.pagamento_massimo = parseNumeric(parkingDetails?.pagamento_massimo ?? defaultDetails.pagamento_massimo);
+
+
+                // DEBUG: Log parsed values before returning the object
+                console.log(`--- DEBUG Parsing for ${r.nome_parcheggio} ---`);
+                console.log(`  newParkingObject.pagamento_minimo: ${newParkingObject.pagamento_minimo}, Type: ${typeof newParkingObject.pagamento_minimo}`);
+                console.log(`  newParkingObject.pagamento_massimo: ${newParkingObject.pagamento_massimo}, Type: ${typeof newParkingObject.pagamento_massimo}`);
+                console.log(`  newParkingObject.costo_orario_massimo: ${newParkingObject.costo_orario_massimo}, Type: ${typeof newParkingObject.costo_orario_massimo}`);
+                console.log(`----------------------------------`);
+
+                console.log("DEBUG: Parking object being returned to currentParkingData (explicit assignment):", newParkingObject);
+                return newParkingObject;
+
                 //sostituisci i valori default con quelli del parcheggio se esistono
                 //const finalDetails = { ...defaultDetails, ...(parkingDetails || {}) };
-                const finalDetails = {
+                /*const finalDetails = {
                     latitudine: parkingDetails?.latitudine ?? defaultDetails.latitudine,
                     longitudine: parkingDetails?.longitudine ?? defaultDetails.longitudine,
                     orario_apertura: parkingDetails?.orario_apertura ?? defaultDetails.orario_apertura,
@@ -333,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     costo_orario_massimo: parsedCostoOrarioMassimo || 0,
                     pagamento_minimo: parsedPagamentoMinimo || 0,
                     pagamento_massimo: parsedPagamentoMassimo || 0
-                };
+                };*/
             });
 
             currentParkingData.sort((a, b) => a.nome_parcheggio.localeCompare(b.nome_parcheggio)); // Ordina i parcheggi per nome
@@ -474,8 +514,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const durationInHours = (end.getTime() - start.getTime()) / (1000 * 60 * 60);
             const costoOrarioMassimo = parking.costo_orario_massimo;
-            const pagamentoMinimo = parking.pagamentoMinimo;
-            const pagamentoMassimo = parking.pagamentoMassimo;
+            const pagamentoMinimo = parking.pagamento_minimo;
+            const pagamentoMassimo = parking.pagamento_massimo;
 
             console.log("--- Calculating Cost ---");
             console.log("Selected Parking:", selectedParkingName);
@@ -507,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bookParkingButton.classList.remove('d-none');
 
             // Mostra il link per la navigazione
-            navigationLinkContainer.innerHTML = `<a href="https://www.google.com/maps//?api=1&destination=${parking.coords[0]},${parking.coords[1]}" target="_blank" class="btn btn-info btn-sm">Ottieni indicazioni stradali</a>`;
+            navigationLinkContainer.innerHTML = `<a href="http://maps.google.com/maps?daddr=${parking.coords[0]},${parking.coords[1]}" target="_blank" class="btn btn-info btn-sm">Ottieni indicazioni stradali</a>`;
         });
 
         // Listener per il pulsante di prenotazione
@@ -517,7 +557,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const endTimeStr = endTimeInput.value;
 
             const estimatedCostText = costResultDiv.textContent.match(/€([\d.]+)/); // Ottieni il costo stimato dal div
-            const estimatedCost = estimatedCostMatch ? parseFloat(estimatedCostMatch[1]) :0;
+            const estimatedCost = estimatedCostText ? parseFloat(estimatedCostText[1]) :0;
 
             if (!selectedParkingName || !startTimeStr || !endTimeStr || estimatedCost=== 0) {
                 showMessageBox('Per favore, seleziona un parcheggio, inserisci gli orari di inizio e fine e calcola il costo prima di prenotare.', 'warning');

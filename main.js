@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         const messageBox = document.createElement('div');
-        messageBox.classList.add(`alert alert -${type} mt-3 text-center`);
+        messageBox.classList.add('alert', `alert-${type}`, 'mt-3', 'text-center');
         messageBox.setAttribute('role', 'alert');
         messageBox.textContent = message;
 
@@ -443,6 +443,8 @@ document.addEventListener('DOMContentLoaded', () => {
         map.invalidateSize(); // Assicura che la mappa si adatti al 
         console.log("Mappa inizializzata e dimensioni invalidate");
 
+        mainAppPage.scrollIntoView({ behavior: 'smooth', block: 'start'}); // Scorri alla pagina principale
+
         try {
             await ottieni_parcheggi(); // Ottieni e popola i dati dei parcheggi (inclusi i dati storici in background)
             //console.log("Dati dei parcheggi ottenuti e popolati con successo.");
@@ -567,9 +569,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Prepara i dati da inviare
             const sostaData = {
                 nome_parcheggio: selectedParkingName,
-                ora_inizio: new Date(startTimeStr).toISOString().slice(0, 19).replace('T', ' '), // Formato YYYY-MM-DD HH:MM:SS
-                ora_fine: new Date(endTimeStr).toISOString().slice(0, 19).replace('T', ' '),
-                costo_stimato: estimatedCost.toFixed(2)
+                orario_inizio_sosta: new Date(startTimeStr).toISOString().slice(0, 19).replace('T', ' '), // Formato YYYY-MM-DD HH:MM:SS
+                orario_fine_sosta: new Date(endTimeStr).toISOString().slice(0, 19).replace('T', ' '),
+                //costo_stimato: estimatedCost.toFixed(2)
+                elettrico: false //per ora così, se estendo l'app con la possibilità di prenotazione dei posti elettrici, modificherò il campo
             };
 
             salva_sosta(sostaData);

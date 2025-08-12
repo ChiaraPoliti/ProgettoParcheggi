@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 newParkingObject.nome_parcheggio = r.nome_parcheggio;
                 newParkingObject.capacita = parseIntOrZero(parkingDetails?.capacita ?? r.capacita); // Ensure capacity is parsed
                 newParkingObject.disponibilita = Math.max(0, newParkingObject.capacita - (dataSoste.records || []).filter(sosta => {
-                    return sosta.nome_parcheggio === r.nome_parcheggio && new Date(sosta.ora_inizio) <= now && new Date(sosta.ora_fine) > now;
+                    return sosta.nome_parcheggio === r.nome_parcheggio && new Date(sosta.orario_inizio_sosta) <= now && new Date(sosta.orario_fine_sosta) > now;
                 }).length); // Recalculate availability based on newParkingObject.capacita
 
                 newParkingObject.coords = [

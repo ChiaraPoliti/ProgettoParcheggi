@@ -1,7 +1,16 @@
 // main.js
+//Politi Chiara 
+//5301075
+import {utcToZonedTime} from 'date-fns-tz'
+//import {toDate} from 'date-fns'
+import {format} from 'date-fns'
+import {set} from 'date-fns'
+import { parseISO } from 'date-fns';
+//import {addDays} from 'date-fns'
+
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("MoveEasy main.js Versione: 2025-07-30_v7");
     console.log("DOM completamente caricato e analizzato.");
+    
     //inizializzo le costanti e le variabili globali
     const introPage = document.getElementById('intro-page');
     const mainAppPage = document.getElementById('main-app-page');
@@ -23,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let markers = [];
     let currentParkingData = []; // Per memorizzare i dati correnti dei parcheggi
     let historicalParkingRecords = {}; // Per memorizzare i dati storici dei parcheggi
-
+    let bookingDetails = null; //raccoglie i dati utili dopo il calcolo
 
     /**
      * Determina la classe di colore in base alla disponibilità
@@ -64,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setTimeout(() => {
             messageBox.remove();
-        }, 3000); // Rimuove il messaggio dopo 3 secondi
+        }, 5000); // Rimuove il messaggio dopo 5 secondi
     };
 
     /**
@@ -233,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             console.log("Mappa parcheggi creata con successo:", Array.from(parcheggiMap.entries()));
             const now = new Date();
+            const nowUtc = new Date(now.getTime() + now.getTimezoneOffset()*60000);
 
             // Funzioni di parsing per i valori numerici
             const parseNumeric = (value) => {
@@ -283,7 +293,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 newParkingObject.nome_parcheggio = r.nome_parcheggio;
                 newParkingObject.capacita = parseIntOrZero(parkingDetails?.capacita ?? r.capacita); // Ensure capacity is parsed
                 newParkingObject.disponibilita = Math.max(0, newParkingObject.capacita - (dataSoste.records || []).filter(sosta => {
-                    return sosta.nome_parcheggio === r.nome_parcheggio && new Date(sosta.orario_inizio_sosta) <= now && new Date(sosta.orario_fine_sosta) > now;
+                    const orarioInizioSostaUTC = new Date (sosta.orario_inizio_sosta + 'Z');
+                    const orarioFineSostaUTC = new Date( sosta.orario_fine_sosta + 'Z');
+                    return sosta.nome_parcheggio === r.nome_parcheggio && orarioInizioSostaUTC <= nowUtc && orarioFineSostaUTC > nowUtc;
                 }).length); // Recalculate availability based on newParkingObject.capacita
 
                 newParkingObject.coords = [
@@ -309,71 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 console.log("DEBUG: Parking object being returned to currentParkingData (explicit assignment):", newParkingObject);
                 return newParkingObject;
-
-                //sostituisci i valori default con quelli del parcheggio se esistono
-                //const finalDetails = { ...defaultDetails, ...(parkingDetails || {}) };
-                /*const finalDetails = {
-                    latitudine: parkingDetails?.latitudine ?? defaultDetails.latitudine,
-                    longitudine: parkingDetails?.longitudine ?? defaultDetails.longitudine,
-                    orario_apertura: parkingDetails?.orario_apertura ?? defaultDetails.orario_apertura,
-                    orario_chiusura: parkingDetails?.orario_chiusura ?? defaultDetails.orario_chiusura,
-                    orario_inizio_pagamento: parkingDetails?.orario_inizio_pagamento ?? defaultDetails.orario_inizio_pagamento,
-                    orario_fine_pagamento: parkingDetails?.orario_fine_pagamento ?? defaultDetails.orario_fine_pagamento,
-                    posti_elettrici: parkingDetails?.posti_elettrici ?? defaultDetails.posti_elettrici,
-                    costo_orario_massimo: parkingDetails?.costo_orario_massimo ?? defaultDetails.costo_orario_massimo,
-                    pagamento_minimo: parkingDetails?.pagamento_minimo ?? defaultDetails.pagamento_minimo,
-                    pagamento_massimo: parkingDetails?.pagamento_massimo ?? defaultDetails.pagamento_massimo,
-                    capacita: parkingDetails?.capacita ?? r.capacita // Prefer parkingDetails capacity, fallback to r.capacita
-                }
-
-
-                const parsedLat = parseNumeric(finalDetails.latitudine);
-                const parsedLng = parseNumeric(finalDetails.longitudine);
-                const parsedCostoOrarioMassimo = parseNumeric(finalDetails.costo_orario_massimo);
-                const parsedPagamentoMinimo = parseNumeric(finalDetails.pagamento_minimo);
-                const parsedPagamentoMassimo = parseNumeric(finalDetails.pagamento_massimo);
-                const parsedPostiElettrici = parseIntOrZero(finalDetails.posti_elettrici);
-                const parsedCapacita = parseIntOrZero(finalDetails.capacita);
-
-                // DEBUG: Log parsed values before returning the object
-                console.log(`--- DEBUG Parsing for ${r.nome_parcheggio} ---`);
-                console.log(`  finalDetails.pagamento_minimo: '${parsedPagamentoMinimo}', Type: ${typeof finalDetails.pagamento_minimo}`);
-                console.log(`  parsedPagamentoMinimo: ${parsedPagamentoMinimo}, Type: ${typeof parsedPagamentoMinimo}`);
-                console.log(`  finalDetails.pagamento_massimo: '${finalDetails.pagamento_massimo}', Type: ${typeof finalDetails.pagamento_massimo}`);
-                console.log(`  parsedPagamentoMassimo: ${parsedPagamentoMassimo}, Type: ${typeof parsedPagamentoMassimo}`);
-                console.log(`  parsedCostoOrarioMassimo: ${parsedCostoOrarioMassimo}, Type: ${typeof parsedCostoOrarioMassimo}`);
-                console.log(`----------------------------------`);
-
-                
-                //calcolo delle disponibilità attuali reali
-                const activeBookings = (dataSoste.records || []).filter(sosta => {
-                    if (sosta.nome_parcheggio !== r.nome_parcheggio) return false;
-
-                    const sostaStart = new Date(sosta.orario_inizio_sosta);
-                    const sostaEnd = new Date(sosta.orario_fine_sosta);
-
-                    // A booking is active if its start time is in the past/now AND its end time is in the future
-                    return sostaStart <= now && sostaEnd > now;
-                }).length;
-
-                //calcolo effettivo della disponibilità
-                const effectiveCapacity = parsedCapacita;
-                const calculatedAvailability = Math.max(0, effectiveCapacity - activeBookings);
-
-                return {
-                    nome_parcheggio: r.nome_parcheggio,
-                    capacita: effectiveCapacity,
-                    disponibilita: calculatedAvailability || 0,
-                    coords: [parsedLat, parsedLng],
-                    orario_apertura: finalDetails.orario_apertura || 'Non specificato',
-                    orario_chiusura: finalDetails.orario_chiusura || 'Non specificato',
-                    orario_inizio_pagamento:finalDetails.orario_inizio_pagamento || 'Non specificato',
-                    orario_fine_pagamento: finalDetails.orario_fine_pagamento || 'Non specificato',
-                    posti_elettrici: parsedPostiElettrici || 0,
-                    costo_orario_massimo: parsedCostoOrarioMassimo || 0,
-                    pagamento_minimo: parsedPagamentoMinimo || 0,
-                    pagamento_massimo: parsedPagamentoMassimo || 0
-                };*/
             });
 
             currentParkingData.sort((a, b) => a.nome_parcheggio.localeCompare(b.nome_parcheggio)); // Ordina i parcheggi per nome
@@ -387,47 +334,138 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /** 
-    * Salva la sosta nel database
-        * @param {Object} sostaData - I dati della sosta da salvare
-    */
+    // /** 
+    // * Salva la sosta nel database
+    //     * @param {Object} sostaData - I dati della sosta da salvare
+    // */
+    // async function salva_sosta(sostaData) {
+    //     bookingMessageDiv.innerHTML = '<p class="text-blue-500">Prenotazione in corso...</p>';
 
-    async function salva_sosta(sostaData) {
-        bookingMessageDiv.innerHTML = '<p class="text-blue-500">Prenotazione in corso...</p>';
+    //     const url = 'http://mywebapp.ingeg.it/api.php/records/soste';
+    //     const options = {
+    //         method: 'POST',
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //         body: JSON.stringify(sostaData) // Invia i dati come JSON
+    //     };
 
-        const url = 'http://mywebapp.ingeg.it/api.php/records/soste';
-        const options = {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(sostaData) // Invia i dati come JSON
-        };
-
-        try {
-            console.log("si mandano i dati della sosta all'api:", sostaData);
-            console.log("corpo della richiesta json:", JSON.stringify(sostaData));
+    //     try {
+    //         console.log("si mandano i dati della sosta all'api:", sostaData);
+    //         console.log("corpo della richiesta json:", JSON.stringify(sostaData));
            
-            // Effettua la richiesta all'API per salvare la sosta
-            const response = await fetch(url, options);
-            console.log("risposta dello stato da api:", response.status);
+    //         // Effettua la richiesta all'API per salvare la sosta
+    //         const response = await fetch(url, options);
+    //         console.log("risposta dello stato da api:", response.status);
+
+    //         if (!response.ok) {
+    //             const errorText = await response.text(); // Prova a leggere il testo dell'errore
+    //             console.error("Errore nella risposta dell'API:", errorText);
+    //             throw new Error(`Errore HTTP! status: ${response.status}, Dettagli: ${errorText}`);
+    //         }
+
+    //         const result = await response.json();
+    //         console.log("Risposta API salvataggio sosta:", result);
+    //         showMessageBox('Sosta prenotata con successo!', 'success');
+    //         await ottieni_parcheggi(); // Ricarica i parcheggi per aggiornare la disponibilità
+
+    //         await generateAndPrintReminder(sostaData);
+            
+    //     } catch (error) {
+    //         console.error("Errore nel salvataggio della sosta:", error);
+    //         showMessageBox(`Errore durante la prenotazione: ${error.message}`, 'danger');   
+    //     }
+    // }
+
+    // Funzione per generare e stampare il promemoria
+    const generateAndPrintReminder = async (parking, start, end, totalCost) => {
+        try {
+            const response = await fetch('promemoria.html');
+            if (!response.ok) {
+                throw new Error('Impossibile caricare il file promemoria.html');
+            }
+            let templateHtml = await response.text();
+
+            //definisco un fuso orario
+            const parkingTimeZone = 'Europe/Rome';
+
+            //date in utc
+            const zonedStartTime = utcToZonedTime(new Date(start), parkingTimeZone);
+            const zonedEndTime = utcToZonedTime(new Date(end), parkingTimeZone);
+
+            //formatto le date ottenute, con fuso
+            const startTimeFormatted = format(zonedStartTime, 'HH:mm', {timeZone: parkingTimeZone});
+            const endTimeFormatted = format(zonedEndTime, 'HH:mm', {timeZone: parkingTimeZone})
+
+            // Sostituisce i segnaposto con i dati reali
+            templateHtml = templateHtml.replace('{{PARKING_NAME}}', parking.nome_parcheggio);
+            templateHtml = templateHtml.replace('{{START_TIME}}', startTimeFormatted);
+            templateHtml = templateHtml.replace('{{END_TIME}}', endTimeFormatted);
+            templateHtml = templateHtml.replace('{{TOTAL_COST}}', totalCost.toFixed(2));
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(templateHtml);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            setTimeout(() => {
+                printWindow.close();
+            }, 500); // Chiude la finestra dopo la stampa
+
+        } catch (error) {
+            console.error("Errore nella generazione del promemoria di stampa:", error);
+            showMessageBox(`Errore nella stampa: ${error.message}`, 'danger');
+        }
+    };
+
+    // Funzione per salvare la sosta (aggiornata per accettare bookingDetails)
+    const salva_sosta = async (bookingDetails) => {
+        try {
+            const { parking, start, end, totalCost } = bookingDetails;
+            
+            // orari utc 
+            const orario_inizio_utc = utcToZonedTime(start, 'UTC').toISOString();
+            const orario_fine_utc = utcToZonedTime(end, 'UTC').toISOString();
+            
+            
+            // sostaData contiene solo i dati necessari per l'API
+            const sostaData = {
+                nome_parcheggio: parking.nome_parcheggio,
+                orario_inizio_sosta: orario_inizio_utc,
+                orario_fine_sosta: orario_fine_utc,
+                elettrico: false
+            };
+
+            const response = await fetch('http://mywebapp.ingeg.it/api.php/records/soste', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(sostaData)
+            });
 
             if (!response.ok) {
-                const errorText = await response.text(); // Prova a leggere il testo dell'errore
-                console.error("Errore nella risposta dell'API:", errorText);
-                throw new Error(`Errore HTTP! status: ${response.status}, Dettagli: ${errorText}`);
+                const apiResponse = await response.json();
+                throw new Error(`Errore HTTP! status: ${response.status}, Dettagli: ${JSON.stringify(apiResponse)}`);
             }
+            
+            const apiResponse = await response.json();
 
-            const result = await response.json();
-            console.log("Risposta API salvataggio sosta:", result);
-            showMessageBox('Sosta prenotata con successo!', 'success');
-            await ottieni_parcheggi(); // Ricarica i parcheggi per aggiornare la disponibilità
+            // Ricarica i dati dei parcheggi
+            await ottieni_parcheggi();
+
+            // Genera la schermata riassuntiva
+            generateAndPrintReminder(parking, start, end, totalCost);
+            
+            // Creazione del messaggio di promemoria dettagliato
+            const reminderMessage = `Prenotazione effettuata con successo! Parcheggio: ${parking.nome_parcheggio}, da: ${start.toLocaleTimeString()}, a: ${end.toLocaleTimeString()}`;
+            showMessageBox(reminderMessage, 'success');
             
         } catch (error) {
             console.error("Errore nel salvataggio della sosta:", error);
-            showMessageBox(`Errore durante la prenotazione: ${error.message}`, 'danger');   
+            showMessageBox(`Errore nel salvataggio della sosta: ${error.message}`, 'danger');
         }
-    }
+    };
     
     //Ora mi dedico alla gestione della logica della pagina
     /**
@@ -506,8 +544,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // DEBUG: Log the parking object immediately after finding it
         console.log("DEBUG: Parking object found in calculateCostButton:", parking);
 
-        const start = new Date(startTime);
-        const end = new Date(endTime);
+        const [startHour, startMinute] = startTime.split(':').map(Number);
+        const [endHour, endMinute] = endTime.split(':').map(Number);
+ 
+        const now = new Date();
+        let start = set (now, {hours:startHour, minutes: startMinute, seconds: 0, milliseconds: 0});
+        let end = set (now, {hours: endHour, minutes: endMinute, seconds: 0, milliseconds: 0});
+
+        // Se l'orario di fine è precedente a quello di inizio, significa che
+        // si riferisce al giorno successivo.
+        if (end.getTime() < start.getTime()) {
+            end.setDate(end.getDate() + 1);
+        }
 
         if (end <= start) {
             showMessageBox('L\'orario di fine deve essere successivo all\'orario di inizio.', 'warning');
@@ -515,70 +563,86 @@ document.addEventListener('DOMContentLoaded', () => {
         }   
 
         const durationInHours = (end.getTime() - start.getTime()) / (1000 * 60 * 60);
-            const costoOrarioMassimo = parking.costo_orario_massimo;
-            const pagamentoMinimo = parking.pagamento_minimo;
-            const pagamentoMassimo = parking.pagamento_massimo;
+        const costoOrarioMassimo = parseFloat(String(parking.costo_orario_massimo).replace(',', '.'));
+        const pagamentoMinimo = parseFloat(String(parking.pagamento_minimo).replace(',', '.'));
+        const pagamentoMassimo = parseFloat(String(parking.pagamento_massimo).replace(',', '.'));
 
-            console.log("--- Calculating Cost ---");
-            console.log("Selected Parking:", selectedParkingName);
-            console.log("Raw Start Time:", startTime);
-            console.log("Raw End Time:", endTime);
-            console.log("Parking Object (for cost calc):", parking);
-            console.log("Duration in Hours:", durationInHours);
-            console.log("Costo Orario Massimo (from parking object):", costoOrarioMassimo, "Type:", typeof costoOrarioMassimo);
-            console.log("Pagamento Minimo (from parking object):", pagamentoMinimo, "Type:", typeof pagamentoMinimo);
-            console.log("Pagamento Massimo (from parking object):", pagamentoMassimo, "Type:", typeof pagamentoMassimo);
-            console.log("Is durationInHours NaN?", isNaN(durationInHours));
-            console.log("Is costoOrarioMassimo NaN?", isNaN(costoOrarioMassimo));
-            console.log("Is pagamentoMinimo NaN?", isNaN(pagamentoMinimo));
-            console.log("Is pagamentoMassimo NaN?", isNaN(pagamentoMassimo));
-            
+        // console.log("--- Calculating Cost ---");
+        // console.log("Selected Parking:", selectedParkingName);
+        // console.log("Raw Start Time:", startTime);
+        // console.log("Raw End Time:", endTime);
+        // console.log("Parking Object (for cost calc):", parking);
+        // console.log("Duration in Hours:", durationInHours);
+        console.log("Costo Orario Massimo (converted):", costoOrarioMassimo, "Type:", typeof costoOrarioMassimo);
+        console.log("Pagamento Minimo (converted):", pagamentoMinimo, "Type:", typeof pagamentoMinimo);
+        console.log("Pagamento Massimo (converted):", pagamentoMassimo, "Type:", typeof pagamentoMassimo);
+        // console.log("Is durationInHours NaN?", isNaN(durationInHours));
+        // console.log("Is costoOrarioMassimo NaN?", isNaN(costoOrarioMassimo));
+        // console.log("Is pagamentoMinimo NaN?", isNaN(pagamentoMinimo));
+        // console.log("Is pagamentoMassimo NaN?", isNaN(pagamentoMassimo));
+        
 
-            let totalCost = durationInHours * costoOrarioMassimo;
-            console.log("Total Cost (duration*costo):", totalCost);
+        let totalCost = durationInHours * costoOrarioMassimo;
+        console.log("Total Cost (duration*costo):", totalCost);
 
-            totalCost = Math.max(pagamentoMinimo, totalCost);   
-            console.log("Total Cost after applying max with min:", totalCost);
-            
-            totalCost = Math.min(pagamentoMassimo, totalCost);
-            console.log("Total Cost after applying min with max:", totalCost);
+        totalCost = Math.max(pagamentoMinimo, totalCost);   
+        console.log("Total Cost after applying max with min:", totalCost);
+        
+        totalCost = Math.min(pagamentoMassimo, totalCost);
+        console.log("Total Cost after applying min with max:", totalCost);
 
-            costResultDiv.innerHTML = `Il costo totale per la sosta è di <span class="text-blue-600 font-bold">€${totalCost.toFixed(2)}</span>.`;
+        costResultDiv.innerHTML = `Il costo totale per la sosta è di <span class="text-blue-600 font-bold">€${totalCost.toFixed(2)}</span>.`;
 
-            // Mostra il pulsante di prenotazione
-            bookParkingButton.classList.remove('d-none');
+        // Mostra il pulsante di prenotazione
+        bookParkingButton.classList.remove('d-none');
 
-            // Mostra il link per la navigazione
-            navigationLinkContainer.innerHTML = `<a href="http://maps.google.com/maps?daddr=${parking.coords[0]},${parking.coords[1]}" target="_blank" class="btn btn-info btn-sm">Ottieni indicazioni stradali</a>`;
-        });
-
-        // Listener per il pulsante di prenotazione
-        bookParkingButton.addEventListener('click', () => {
-            const selectedParkingName = selectedParkingDropdown.value;
-            const startTimeStr = startTimeInput.value;
-            const endTimeStr = endTimeInput.value;
-
-            const estimatedCostText = costResultDiv.textContent.match(/€([\d.]+)/); // Ottieni il costo stimato dal div
-            const estimatedCost = estimatedCostText ? parseFloat(estimatedCostText[1]) :0;
-
-            if (!selectedParkingName || !startTimeStr || !endTimeStr || estimatedCost=== 0) {
-                showMessageBox('Per favore, seleziona un parcheggio, inserisci gli orari di inizio e fine e calcola il costo prima di prenotare.', 'warning');
-                return;
-            }
-
-            // Prepara i dati da inviare
-            const sostaData = {
-                nome_parcheggio: selectedParkingName,
-                orario_inizio_sosta: new Date(startTimeStr).toISOString().slice(0, 19).replace('T', ' '), // Formato YYYY-MM-DD HH:MM:SS
-                orario_fine_sosta: new Date(endTimeStr).toISOString().slice(0, 19).replace('T', ' '),
-                //costo_stimato: estimatedCost.toFixed(2)
-                elettrico: false //per ora così, se estendo l'app con la possibilità di prenotazione dei posti elettrici, modificherò il campo
-            };
-
-            salva_sosta(sostaData);
-        });
-
-        mainAppPage.style.display = 'none';
-        introPage.style.display = 'flex';
+        // Mostra il link per la navigazione
+        navigationLinkContainer.innerHTML = `<a href="http://maps.google.com/maps?daddr=${parking.coords[0]},${parking.coords[1]}" target="_blank" class="btn btn-info btn-sm">Ottieni indicazioni stradali</a>`;
     });
 
+    // Listener per il pulsante di prenotazione
+    bookParkingButton.addEventListener('click', () => {
+        const selectedParkingName = selectedParkingDropdown.value;
+        const startTimeStr = startTimeInput.value;
+        const endTimeStr = endTimeInput.value;
+
+        if (!selectedParkingName || !startTimeStr || !endTimeStr) {
+            showMessageBox('Per favore, seleziona un parcheggio, inserisci gli orari di inizio e fine e calcola il costo prima di prenotare.', 'warning');
+            return;
+        }
+
+
+        const estimatedCostText = costResultDiv.textContent.match(/€([\d,.]+)/);
+        const estimatedCost = estimatedCostText ? parseFloat(estimatedCostText[1].replace(',', '.')) : 0;
+
+        const [startHour, startMinute] = startTimeStr.split(':').map(Number);
+        const [endHour, endMinute] = endTimeStr.split(':').map(Number);
+
+        const now = new Date();
+
+        //date locali complete
+        let startLocal = new Date (now.getFullYear(), now.getMonth(), now.getDate(), startHour, startMinute);
+        let endLocal = new Date (now.getFullYear(), now.getMonth(), now.getDate(), endHour, endMinute);
+
+        if (endLocal.getTime() < startLocal.getTime()){
+            endLocal.setDate(endLocal.getDate() +1);
+        }
+
+        //const orario_inizio_sosta = toDate(startLocal).toISOString();
+        //const orario_fine_sosta = toDate(endLocal).toISOString();
+        const parking = currentParkingData.find(p => p.nome_parcheggio === selectedParkingName);
+
+        // Prepara i dati da inviare
+        const bookingDetails = {
+            parking: parking,
+            start: startLocal,
+            end: endLocal,
+            totalCost: estimatedCost
+        };
+
+        salva_sosta(bookingDetails);
+    });
+
+    mainAppPage.style.display = 'none';
+    introPage.style.display = 'flex';
+});

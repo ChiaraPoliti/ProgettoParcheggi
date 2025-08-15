@@ -1,0 +1,24 @@
+<!-- promemoria.html -->
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Promemoria Sosta</title>
+            <style>
+                body { font-family: sans-serif; padding: 20px; }
+                h1 { color: #333; }
+                p { font-size: 16px; line-height: 1.5; }
+                .details { margin-top: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+            </style>
+        </head>
+        <body>
+            <h1>MoveEasy - Promemoria Prenotazione Parcheggio</h1>
+            <p>Grazie per aver prenotato con noi!</p>
+            <div class="details">
+                <p><strong>Parcheggio:</strong> {{PARKING_NAME}}</p>
+                <p><strong>Inizio sosta:</strong> {{START_TIME}}</p>
+                <p><strong>Fine sosta:</strong> {{END_TIME}}</p>
+                <p><strong>Costo stimato (approssimativo):</strong> €{{TOTAL_COST}}</p>
+            </div>
+            <p>Buona giornata!</p>
+        </body>
+    </html>

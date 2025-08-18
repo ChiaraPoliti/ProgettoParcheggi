@@ -37,11 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const getAvailabilityClass = (current, total) => {
         const percentage = (current / total) * 100;
             if (percentage > 50) {
-                return 'text-success'; // Verde
+                return 'available'; // Verde
             } else if (percentage > 15 && percentage <= 50) {
-                return 'text-warning'; // Arancio
+                return 'almost-full'; // Arancio
             } else {
-                return 'text-danger'; // Rosso
+                return 'full'; // Rosso
             }
         };
 

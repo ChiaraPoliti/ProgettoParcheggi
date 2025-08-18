@@ -1,12 +1,15 @@
-/*Questo è il mio foglio di stile, creato per la pagina iniziale dell'applicazione*/
+/*Politi Chiara
+5301075
 
-/*stile generale della pagina*/
+Questo è il mio foglio di stile, creato per la pagina dell'applicazione*/
+
+/*stile generale del corpo della pagina*/
 body {
     font-family: 'Inter', Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f4f8;
-    overflow-x: hidden;
+    margin: 0; /*margine esterno rimosso*/
+    padding: 0; /*spazio interno al bordo rimosso*/
+    background-color: #f0f4f8; /* Colore di sfondo*/
+    overflow-x: hidden; /*no scorrimento orizzontale*/
 }
 
 /*stile mappa*/

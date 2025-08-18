@@ -48,7 +48,7 @@ Il database di riferimento è _parcheggibrescia_. È costituito da due tabelle:
 1) **parcheggi** -> contiene 6 parcheggi definiti da 12 attributi: nome_parcheggio(chiave primaria), capacita, latitudine, longitudine, orario_apertura, orario_chiusura, orario_inizio_pagamento, orario_fine_pagamento, posti_elettrico, costo_orrio massimo, pagamento_minimo, pagamento_massimo.
 2) **soste** -> contiene le soste delle auto, definite da 5 attributi: id (chiave primaria), nome_parcheggio (chiave esterna), orario_inizio_sosta, orario_fine_sosta, elettrico.
 
-È presente anche una vista che calcola la disponibilità, utilizzata come controllo.
+È presente anche una vista (**parcheggi_disponibilita**) che calcola la disponibilità.
 I dati relativi ai prezzi e agli orari di apertura sono presenti sul sito di {Link: BresciaMobilita https://www.bresciamobilita.it, ma sono stati semplificati, quindi il db non è perfettamente in linea con la realtà.
 
 ### FILE
@@ -57,6 +57,6 @@ All'interno del repository GitHub sono presenti diversi file:
 * _main.js_: è il file javascript che gestisce la pagina lato client;
 * _parcheggi.html_: è il file html che disegna la pagina utilizzando Bootstrap e Leaflet per la mappa;
 * _pagina-introduttiva.css_: defnisce regole estetiche extra della pagina;
-* _promemoria_html_: semplice file html che rappresenta il promemoria stampabile della sosta;
+* _promemoria.html_: semplice file html che rappresenta il promemoria stampabile della sosta;
 * _parcheggi-brescia.sql_: è il database;
 * _brescia.png_: immagine sfondo.

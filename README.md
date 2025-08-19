@@ -7,7 +7,7 @@ MoveEasy è il tuo alleato per un parcheggio senza stress :car:
 
 ## Set-up: istruzioni
 1) Clonare la repository GiHub del progetto: digitare `git clone` e l'URL della repository (si trova cliccando sul pulsante _Code_ da GitHub);
-2) Aprire e configurare **MAMP**: dal menù, cliccare su _MAMP_, poi  _Preferences_ e _Server_. Selezionare il web server e la propria document root e avviare il server;
+2) Aprire e configurare **MAMP**: dal menù, cliccare su _MAMP_, poi  _Preferences_ e _Server_. Selezionare il web server desiderato e la propria document rootavv, poi avviare il server;
 3) Creare un database **parcheggibrescia** su _phpmyadmin_ (vi si può accedere tramite la home-page di MAMP);
 4) Importare il file _parcheggibrescia.sql_;
 5) Aprire il file **api.php** e configurare l'accesso al database: scorrere fino alla riga 12777 e modificare i dettagli di accesso (_username_, _password_ dovranno essere modificati in base al proprio ambiente e _database_ deve diventare _parcheggibrescia_);

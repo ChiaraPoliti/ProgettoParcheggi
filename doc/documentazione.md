@@ -17,7 +17,8 @@ MoveEasy ti offre la possibilità di prenotare il tuo posto in anticipo, garante
 MoveEasy è il tuo alleato per un parcheggio senza stress :car:
 
 ### UTENZA
-L'applicazione si rivolge a chiunque abbia bisogno di spostarsi nella città di Brescia con un'automobile. 
+L'applicazione si rivolge a chiunque abbia bisogno di parcheggiare nella città di Brescia.
+
 #### ESEMPI:
 1) Michelle, ragazza di 17 anni, ha tanti amici che ormai guidano già. Nel fine settimana escono tutti insieme e lei non può ancora offrirsi di guidare. Vuole comunque rendersi utile e sdebitarsi per i passaggi che i suoi amici le offrono e vorrebbe almeno preoccuparsi di prenotare un parcheggio auto comodo 
 2) Antonio, signore di 58 anni, vuole passare una domenica pomeriggio di cultura con un suo amico, ma sa che in città ormai gira tanta gente. Sta organizzando la sua gita e vuole capire subito dove gli conviene lasciare l’auto.
@@ -39,17 +40,17 @@ MoveEasy può essere migliorata implementando nuove funzionalità, come:
 2) possibilità di prenotare una colonna di ricarica elettrica in un parcheggio (ove presenti);
 3) integrazione con mezzi pubblici locali per una tratta selezionata.
 
-### REQUISITI DEGLI UTENTI
-Non sono necessari requisiti particolari all'uso di quest'applicazione: tutte le funzionalità implementate sono accessibili da ogni utente liberamente, senza registrazione.
+### REQUISITI PER GLI UTENTI
+Non sono necessari requisiti particolari per l'uso di quest'applicazione: tutte le funzionalità implementate sono accessibili da ogni utente liberamente, senza registrazione.
 
-### REQUISITI DELL'APPLICAZIONE
-L'applicazione si basa su un database fittizio: i nomi dei parcheggi sono reali, le capacità sono reali, ma le disponibilità sono inventate.
+### REQUISITI PER L'APPLICAZIONE
+L'applicazione si basa su un database fittizio: i nomi dei parcheggi sono reali, le capacità sono reali, ma le disponibilità sono teoriche.
 Il database di riferimento è _parcheggibrescia_. È costituito da due tabelle:
-1) **parcheggi** -> contiene 6 parcheggi definiti da 12 attributi: nome_parcheggio(chiave primaria), capacita, latitudine, longitudine, orario_apertura, orario_chiusura, orario_inizio_pagamento, orario_fine_pagamento, posti_elettrico, costo_orrio massimo, pagamento_minimo, pagamento_massimo.
+1) **parcheggi** -> contiene 6 parcheggi definiti da 12 attributi: nome_parcheggio(chiave primaria), capacita, latitudine, longitudine, orario_apertura, orario_chiusura, orario_inizio_pagamento, orario_fine_pagamento, posti_elettrico, costo_orario_massimo, pagamento_minimo, pagamento_massimo.
 2) **soste** -> contiene le soste delle auto, definite da 5 attributi: id (chiave primaria), nome_parcheggio (chiave esterna), orario_inizio_sosta, orario_fine_sosta, elettrico.
 
 È presente anche una vista (**parcheggi_disponibilita**) che calcola la disponibilità.
-I dati relativi ai prezzi e agli orari di apertura sono presenti sul sito di {Link: BresciaMobilita https://www.bresciamobilita.it, ma sono stati semplificati, quindi il db non è perfettamente in linea con la realtà.
+I dati relativi ai prezzi e agli orari di apertura sono presenti sul sito di {Link: BresciaMobilita https://www.bresciamobilita.it, ma sono stati semplificati, quindi il db non è perfettamente sincronizzato.
 
 ### FILE
 All'interno del repository GitHub sono presenti diversi file:

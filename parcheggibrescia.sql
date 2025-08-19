@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Creato il: Ago 19, 2025 alle 16:02
+-- Creato il: Ago 19, 2025 alle 19:32
 -- Versione del server: 5.7.24
 -- Versione PHP: 8.3.1
 
@@ -788,7 +788,16 @@ INSERT INTO `soste` (`id`, `nome_parcheggio`, `orario_inizio_sosta`, `orario_fin
 (756, 'Ospedale Nord', '2025-08-20 08:55:00', '2025-08-24 13:55:00', ''),
 (757, 'Ospedale Nord', '2025-08-19 08:55:00', '2025-08-20 17:55:00', ''),
 (758, 'Apollonio', '2025-08-19 14:28:00', '2025-08-24 09:31:00', ''),
-(759, 'Benedetto Croce', '2025-08-19 14:28:00', '2025-08-28 09:31:00', '');
+(759, 'Benedetto Croce', '2025-08-19 14:28:00', '2025-08-28 09:31:00', ''),
+(760, 'BresciaDue', '2025-08-19 16:06:00', '2025-08-26 19:06:00', ''),
+(761, 'Ospedale Nord', '2025-08-19 16:41:00', '2025-08-23 11:41:00', ''),
+(762, 'Apollonio', '2025-08-19 19:30:00', '2025-08-26 19:30:00', ''),
+(763, 'Benedetto Croce', '2025-08-19 19:30:00', '2025-08-26 19:30:00', ''),
+(764, 'BresciaDue', '2025-08-19 19:30:00', '2025-08-26 19:30:00', ''),
+(765, 'Goito', '2025-08-19 19:30:00', '2025-08-26 19:30:00', ''),
+(766, 'Ospedale Nord', '2025-08-19 19:30:00', '2025-08-26 19:30:00', ''),
+(767, 'Poliambulanza', '2025-08-19 19:30:00', '2025-08-26 19:30:00', ''),
+(768, 'Apollonio', '2025-08-20 19:30:00', '2025-08-25 19:30:00', '');
 
 -- --------------------------------------------------------
 
@@ -823,7 +832,7 @@ ALTER TABLE `soste`
 -- AUTO_INCREMENT per la tabella `soste`
 --
 ALTER TABLE `soste`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=760;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=769;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

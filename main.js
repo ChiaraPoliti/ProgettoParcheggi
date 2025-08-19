@@ -1,4 +1,3 @@
-// main.js
 //Politi Chiara
 //5301075
 // Questo file contiene la logica principale dell'applicazione per la gestione dei parcheggi
@@ -224,7 +223,7 @@ async function fetchData (url, options) {
 function parseNumeric(value) {
     const strValue = String(value === null || value === undefined ? '' : value).replace(',', '.'); // Converte in stringa e sostituisce la virgola con il punto
     const parsed = parseFloat(strValue);
-    return isNaN(parsed) ? 0 : parsed; // Return 0 if parsing results in NaN
+    return isNaN(parsed) ? 0 : parsed; // Ritorna 0 se il valore non è un numero valido
 };
 
 /**
@@ -299,7 +298,7 @@ async function ottieni_parcheggi() {
         const newParkingObject = {}; // Crea un nuovo oggetto parcheggio sistemato
         newParkingObject.id = r.id;
         newParkingObject.nome_parcheggio = r.nome_parcheggio;
-        newParkingObject.capacita = parseIntOrZero(parkingDetails?.capacita ?? r.capacita); //operatore spicy: se il primo è undefined o null, usa il secondo senza dare errore
+        newParkingObject.capacita = parseIntOrZero(parkingDetails?.capacita ?? r.capacita); //operatore speciale: se il primo è undefined o null, usa il secondo senza dare errore
         newParkingObject.disponibilita = calcolaDisponibilita(newParkingObject, dataSoste.records || []); // Calcola la disponibilità basata sulle soste attive
 
         newParkingObject.coords = [
@@ -325,8 +324,7 @@ async function ottieni_parcheggi() {
     console.log("Dati dei parcheggi popolati con successo.");
 }
 
-// Funzione per generare e stampare il promemoria
-//prima definisco na funzione per parsare le date UTC
+//Definisco la funzione per parsare le date UTC
 function parseUTC(dateString) {
     // Smonta la stringa 'YYYY-MM-DD HH:MM:SS' e ricrea una data UTC
     const [datePart, timePart] = dateString.split(' ');
@@ -340,6 +338,7 @@ function parseUTC(dateString) {
     return d;
 };
 
+//Funzione per generare e stampare il promemoria di prenotazione
 /**
  * Genera un promemoria di stampa per la prenotazione del parcheggio da pagina HTML
  * @param {*} parking 
@@ -423,8 +422,6 @@ async function salva_sosta(sostaData, orariLocali) {
         if (result === null ) {
             return;
         }
-        
-        //console.log("Risposta API salvataggio sosta:", result);
 
         const reminderMessage = `Prenotazione effettuata con successo! Info: ${sostaData.nome_parcheggio}, orario di inizio: ${orariLocali.orario_inizio_locale}, orari di fine: ${orariLocali.orario_fine_locale}`;
         showMessageBox(reminderMessage, 'success');
@@ -522,7 +519,6 @@ function anteprimaPrenotazione(selectedParkingName, startTime, endTime) {
     let totalCost = durationInHours * costoOrarioMassimo;
 
     totalCost = Math.max(pagamentoMinimo, totalCost);   
-
     totalCost = Math.min(pagamentoMassimo, totalCost);
 
     costResultDiv.innerHTML = `Il costo totale per la sosta è di <span class="text-blue-600 font-bold">€${totalCost.toFixed(2)}</span>.`;
